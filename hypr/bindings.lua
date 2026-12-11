@@ -32,3 +32,6 @@ hl.unbind("SUPER + SHIFT + O")        -- Obsidian
 hl.unbind("SUPER + SHIFT + W")        -- Omawrite
 hl.unbind("SUPER + SHIFT + ALT + M")  -- Music TUI (cliamp)
 hl.unbind("SUPER + SHIFT + G")        -- Signal
+
+-- Sunshine: devolver la imagen al monitor físico si la pantalla virtual quedó activa
+o.bind("SUPER + CTRL + ALT + M", "Restore monitor (Sunshine)", "~/.config/sunshine/scripts/virtual-display.sh undo")
