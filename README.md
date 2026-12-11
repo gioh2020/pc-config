@@ -87,6 +87,12 @@ Hooks de Omarchy (se ejecutan automáticamente en ciertos eventos, ver [`~/.conf
 
   **Omarchy 4+:** los directorios pasaron a 0755 root:root (endurecimiento de seguridad intencional; no volver a 0777), así que el hook borra con `sudo -n`. Requiere instalar la regla [`omarchy/sudoers/pc-config-browser-policy`](omarchy/sudoers/pc-config-browser-policy), que permite sin contraseña solo ese `rm` exacto. Sin la regla, el hook falla sin pedir contraseña y el bloqueo de tema vuelve.
 
+### `omarchy/themes/ethereal/` *(compartido, Omarchy 4+)*
+Overlay del tema Ethereal: se copia encima del tema de fábrica al aplicarlo, así que sobrevive a `omarchy update`. Desde Omarchy 4 los bordes de Ethereal salen azules (usan el `accent`); esto devuelve el look dorado.
+
+- **`colors.toml`** — Paleta de fábrica de Ethereal + bordes de ventana activa en degradado dorado → dorado quemado (`#e9bb4f` → `#b8732e`, 45°), inactivos marrón oscuro.
+- **`shell.bar.toml`** — Reemplaza la sección `[bar]` del shell: iconos y texto de la barra (red, bluetooth, reloj, etc.) en dorado suave `#debe84`.
+
 ### `specs/`
 Especificaciones de referencia de cada equipo (hardware, drivers, software instalado). Son solo documentación — no se aplican a ningún lado.
 
@@ -121,6 +127,7 @@ Especificaciones de referencia de cada equipo (hardware, drivers, software insta
    cp hypr/input.lua ~/.config/hypr/input.lua           # teclado US internacional
    systemctl --user stop omarchy-fcitx5.service && cp fcitx5/profile ~/.config/fcitx5/profile && systemctl --user start omarchy-fcitx5.service
    cp hypr/tiling_referencia_es.conf ~/.config/hypr/tiling_referencia_es.conf
+   mkdir -p ~/.config/omarchy/themes && cp -r omarchy/themes/ethereal ~/.config/omarchy/themes/ && omarchy theme set ethereal   # Ethereal con bordes y barra dorados
    omarchy hook install theme-set omarchy/hooks/theme-set.d/remove-chromium-browser-policy
    sudo install -m 0440 -o root -g root omarchy/sudoers/pc-config-browser-policy /etc/sudoers.d/ && sudo visudo -c
    # Laptop:
